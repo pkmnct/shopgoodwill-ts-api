@@ -7,7 +7,7 @@
         "url": "git+https://github.com/pkmnct/shopgoodwill-ts-api.git"
     },
     "author": "George W. Walker",
-    "license": "MIT",
+    "license": "GPL-3.0-only",
     "bugs": {
         "url": "https://github.com/pkmnct/shopgoodwill-ts-api/issues"
     },
