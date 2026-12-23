@@ -107,3 +107,14 @@ export function shopgoodwillTimeToDate(
     timeZone
   );
 }
+
+/**
+ * How coarse a Shopgoodwill timestamp is, in milliseconds: 1000 with no
+ * fraction, 100 with one digit, 10 with two, 1 with three or more. The site
+ * trims trailing zeros, so this can overstate the coarseness, never
+ * understate it.
+ */
+export function shopgoodwillTimePrecisionMs(value: string): number {
+  const digits = /\.(\d+)/.exec(value)?.[1]?.length ?? 0;
+  return digits >= 3 ? 1 : 10 ** (3 - digits);
+}

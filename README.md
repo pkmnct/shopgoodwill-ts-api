@@ -64,16 +64,45 @@ for (const item of await api.get_favorites("open")) {
 }
 ```
 
+## Search, listings, bidding and more
+
+No login needed: `search(query)` (fields left out take `defaultSearchQuery()`'s values; 40 results a page), `get_active_sellers()`, `get_item_detail(id)` and `get_current_time()`.
+
+With a login: `get_bid_modal(id)`, `place_bid(bid)`, `get_closed_auctions(days_back)`, `get_pickup_schedules()`, `get_open_orders()`, `get_saved_searches()`, `get_favorites(type)`, `add_favorite`, `remove_favorite`, `save_favorite_note` and `add_favorite_note`.
+
+**`place_bid` places a real bid.** Its `idempotencyKey` should be one per intent to bid: sending it again replays the first answer rather than bidding twice.
+
+## Long-running programs
+
+`autoRenew: true` makes every request look after the session, so there is no need to call `authenticate()` first: a token within `REFRESH_BEFORE_MS` of its end is refreshed, and a refused one is renewed (refresh, then login) with the request retried once.
+
+```ts
+const api = new Shopgoodwill({}, {
+  autoRenew: true,
+  loadSession: () => readSavedSession(),        // null when there is none
+  onSessionChange: (session) => save(session),
+  onSessionSaveError: (error) => console.error(error),
+  onRefreshRefused: (token) => markSignedOut(token),
+  userAgent: "...", // the access token records it: keep it stable
+});
+
+await api.sign_in(userName, password); // neither is kept, only the tokens
+```
+
+- `loadSession` lets several processes share one session: a sign-in, refresh or sign-out in one is picked up by the others (looked for every `SESSION_RELOAD_MS`, and before renewing).
+- `sign_in()` fails if the session cannot be saved. A save that fails after an automatic login or a refresh goes to `onSessionSaveError` instead.
+- `sign_out()` forgets the tokens held.
+
 ## Errors
 
-Failures about Shopgoodwill itself are `ShopgoodwillError`s (with `status` when there was a response); messages never contain response bodies, tokens or credentials.
+Failures about Shopgoodwill itself are `ShopgoodwillError`s (with `status` when there was a response); messages never contain tokens, credentials or response bodies, apart from the `message` Shopgoodwill itself gives for a refusal. A refused login is a `ShopgoodwillLoginError` (a kind of auth error, with `reason`), a search answered with an error body (which happens now and then) a `ShopgoodwillSearchError`, and a session with nothing left to renew it a `ShopgoodwillSessionEndedError`. A 401 or 403 on a request that sent no token is a plain `ShopgoodwillError`.
 
 - `ShopgoodwillAuthError`: the login was refused (HTTP 400/401/403, or no token came back) or the session was (HTTP 401/403). Check the credentials, or, if it came from a request after a successful login, the token has expired: call `authenticate()` again (it refreshes or logs in again when the token is no longer valid). It is also what any method throws if used before `authenticate()`, and what `authenticate()` throws when a saved session has run out and there are no credentials.
 - `ShopgoodwillUnavailableError`: the network failed, the request timed out, or Shopgoodwill answered 5xx or 429. Says nothing about the credentials, so retry later. The underlying error is in `cause`.
 
 Any other unsuccessful answer (a 404, a body that is not JSON) is a plain `ShopgoodwillError`. An abort you request with your own `signal` is rethrown unchanged.
 
-The types (`ShopgoodwillFavorite`, ...) and `shopgoodwillTimeToDate` are exported from the package root.
+The types (`ShopgoodwillFavorite`, ...), `shopgoodwillTimeToDate`, `encryptLoginValue`, `jwtExpiry` and `parseBidResponse` are exported from the package root.
 
 ## Releasing
 

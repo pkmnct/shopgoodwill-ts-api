@@ -102,11 +102,11 @@ const logins = () => seen.filter((s) => s.path.startsWith("/api/SignIn/Login"));
 
 describe("login values", () => {
   // Known answers from `openssl enc -aes-256-cbc -K <key> -iv <iv> -base64`,
-  // escaped with Python's urllib.parse.quote. They pin the cipher, not a
+  // escaped as JavaScript's encodeURIComponent does ("/" too). They pin the cipher, not a
   // round trip through this code.
   const vectors: [string, string][] = [
     ["jane", "9GXUuXB6pTxvyGg11x4HrA%3D%3D"],
-    ["jane.doe@example.com", "9tONymMdmBFbZfSqrzdKzDi1YOuEePU7pf/WVt7t29c%3D"],
+    ["jane.doe@example.com", "9tONymMdmBFbZfSqrzdKzDi1YOuEePU7pf%2FWVt7t29c%3D"],
     ["p@ss/wörd 1!+long-password-123", "0bmmUx5bWX3M3QMjp2ODuZ4XYwnJjbocJeS83w8c0Ik%3D"],
   ];
 

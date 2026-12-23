@@ -19,7 +19,7 @@ export interface ShopgoodwillFavorite {
   buyNowPrice: number;
   currentPrice: number;
   minimumBid: number;
-  maxBid: null;
+  maxBid: number | null;
   isStock: boolean;
   imageServer: string;
   imageURL: string;
