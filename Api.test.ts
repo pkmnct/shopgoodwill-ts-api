@@ -76,6 +76,19 @@ describe("search and listings", () => {
     assert.equal(calls[0]!.headers["Authorization"], undefined);
   });
 
+  it("takes quotes off the ends of the search text, which the site refuses", async () => {
+    const calls = fake(() => new Response(fixture("item-listing.json")));
+    const api = new Shopgoodwill({});
+    for (const searchText of ['"desk lamp"', " 'desk lamp' ", "“desk lamp”", "`desk lamp’"]) {
+      await api.search({ searchText });
+    }
+    await api.search({ searchText: `men's 12" lamp "brass"` });
+    assert.deepEqual(
+      calls.map((c) => (JSON.parse(c.body!) as { searchText: string }).searchText),
+      ["desk lamp", "desk lamp", "desk lamp", "desk lamp", `men's 12" lamp "brass`]
+    );
+  });
+
   it("is an error when the answer is an error body", async () => {
     fake(() => json({ categoryListModel: null, searchResults: { items: [], itemCount: 0 } }));
     await assert.rejects(new Shopgoodwill({}).search(), ShopgoodwillSearchError);
