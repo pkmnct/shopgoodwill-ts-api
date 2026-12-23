@@ -1,0 +1,41 @@
+{
+ "_about": "categoryListModel of a signed-out ItemListing answer, 2026-12-21; trimmed.",
+ "categoryModel": [
+  {
+   "categoryId": 1,
+   "levelNumber": 1,
+   "name": "Antiques",
+   "parentId": -1,
+   "children": []
+  },
+  {
+   "categoryId": 15,
+   "levelNumber": 1,
+   "name": "Art",
+   "parentId": -1,
+   "children": [
+    {
+     "categoryId": 15,
+     "levelNumber": 2,
+     "name": "All Art",
+     "parentId": 0,
+     "children": []
+    },
+    {
+     "categoryId": 70,
+     "levelNumber": 2,
+     "name": "Drawings",
+     "parentId": 15,
+     "children": []
+    },
+    {
+     "categoryId": 368,
+     "levelNumber": 2,
+     "name": "Indigenous Art",
+     "parentId": 15,
+     "children": []
+    }
+   ]
+  }
+ ]
+}

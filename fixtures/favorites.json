@@ -1,0 +1,41 @@
+{
+  "message": null,
+  "status": true,
+  "isUnauthorized": false,
+  "data": [
+    {
+      "itemId": 251230001,
+      "watchlistId": 9876501,
+      "title": "Nikon F3 35mm Film Camera Body",
+      "currentPrice": 45,
+      "minimumBid": 46,
+      "numBids": 6,
+      "maxBid": 0,
+      "notes": "{\"max_bid\": 80.0}",
+      "endTime": "2026-12-06T17:42:00",
+      "startTime": "2026-11-29T17:00:12.437",
+      "sellerId": 26,
+      "sellerName": "Goodwill Example",
+      "imageURL": "https://shopgoodwillimages.azureedge.net/production/example.jpg",
+      "listingType": 0,
+      "quantityWon": 0
+    },
+    {
+      "itemId": 251230002,
+      "watchlistId": 9876502,
+      "title": "Pyrex Mixing Bowls",
+      "currentPrice": 12,
+      "minimumBid": 13,
+      "numBids": 2,
+      "maxBid": 0,
+      "notes": "",
+      "endTime": "2026-12-07T19:10:00",
+      "startTime": "2026-11-30T19:00:00",
+      "sellerId": 18,
+      "sellerName": "Goodwill Example 2",
+      "imageURL": "https://shopgoodwillimages.azureedge.net/production/example2.jpg",
+      "listingType": 0,
+      "quantityWon": 0
+    }
+  ]
+}

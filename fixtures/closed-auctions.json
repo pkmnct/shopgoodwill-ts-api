@@ -1,0 +1,30 @@
+{
+  "message": null,
+  "status": true,
+  "isUnauthorized": false,
+  "data": {
+    "daysBack": 7,
+    "auctionItems": [
+      {
+        "itemId": 251234567,
+        "title": "Vintage Brass Desk Lamp",
+        "sellerCompanyName": "Goodwill Example",
+        "currentPrice": 18.5,
+        "maxBidAmount": 25,
+        "numBids": 4,
+        "endTime": "2026-12-01T18:31:00",
+        "quantityWon": 1
+      },
+      {
+        "itemId": 251234999,
+        "title": "Lenovo ThinkPad X1 Carbon",
+        "sellerCompanyName": "Goodwill Example",
+        "currentPrice": 141,
+        "maxBidAmount": 120,
+        "numBids": 17,
+        "endTime": "2026-07-03T09:05:12.5",
+        "quantityWon": 0
+      }
+    ]
+  }
+}
