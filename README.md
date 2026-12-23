@@ -66,7 +66,7 @@ for (const item of await api.get_favorites("open")) {
 
 ## Search, listings, bidding and more
 
-No login needed: `search(query)` (fields left out take `defaultSearchQuery()`'s values; 40 results a page), `get_active_sellers()`, `get_item_detail(id)` and `get_current_time()`.
+No login needed: `search(query)` (fields left out take `defaultSearchQuery()`'s values; 40 results a page; quotes at either end of `searchText` are removed, because the site refuses them), `get_active_sellers()`, `get_item_detail(id)` and `get_current_time()`.
 
 With a login: `get_bid_modal(id)`, `place_bid(bid)`, `get_closed_auctions(days_back)`, `get_pickup_schedules()`, `get_open_orders()`, `get_saved_searches()`, `get_favorites(type)`, `add_favorite`, `remove_favorite`, `save_favorite_note` and `add_favorite_note`.
 

@@ -1012,11 +1012,15 @@ export class Shopgoodwill {
   public search = async (
     query: Partial<ShopgoodwillSearchQuery> = {}
   ): Promise<ShopgoodwillSearchResponse> => {
+    const body = defaultSearchQuery(query);
+    // The site answers 403 to a search text that starts or ends with a quote
+    // (seen live 2026-12-22). Quotes inside it are fine and change nothing.
+    body.searchText = body.searchText.replace(/^[\s"'`‘’“”]+|[\s"'`‘’“”]+$/g, "");
     const { json, status } = await this.public_json(
       "POST",
       "/Search/ItemListing",
       "Search failed",
-      JSON.stringify(defaultSearchQuery(query))
+      JSON.stringify(body)
     );
     const response = json as ShopgoodwillSearchResponse;
     if (response.categoryListModel === null) {
